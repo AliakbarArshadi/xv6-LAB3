@@ -14,6 +14,11 @@ initlock(struct spinlock *lk, char *name)
 {
   lk->name = name;
   lk->locked = 0;
+  int i;
+  for(i = 0; i < NCPU; i++) {
+    lk->acq_count[i] = 0;
+    lk->total_spins[i] = 0;
+  }
   lk->cpu = 0;
 }
 
@@ -29,13 +34,16 @@ acquire(struct spinlock *lk)
     panic("acquire");
 
   // The xchg is atomic.
-  while(xchg(&lk->locked, 1) != 0)
-    ;
+  int spins = 0;
 
-  // Tell the C compiler and the processor to not move loads or stores
-  // past this point, to ensure that the critical section's memory
-  // references happen after the lock is acquired.
-  __sync_synchronize();
+  while(xchg(&lk->locked, 1) != 0) {
+    spins++; 
+  }
+  // cprintf("%d", spins);
+
+  int id = mycpu()->apicid; // Get current CPU ID
+  lk->acq_count[id]++;
+  lk->total_spins[id] += spins;
 
   // Record info about lock acquisition for debugging.
   lk->cpu = mycpu();
