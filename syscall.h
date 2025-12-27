@@ -27,3 +27,5 @@
 #define SYS_rw_acq_write 26 
 #define SYS_rw_rel_write 27
 #define SYS_getlockstat 28
+#define SYS_plock_release 29
+#define SYS_plock_acquire 30

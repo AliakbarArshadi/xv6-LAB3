@@ -28,6 +28,7 @@ OBJS = \
 	vectors.o\
 	vm.o\
 	vm.o\
+	plock.o\
 	rwlock.o
 
 
