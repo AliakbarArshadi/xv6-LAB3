@@ -190,6 +190,7 @@ UPROGS=\
 	_lock_test\
 	_rw_test\
 	_profile_test\
+	_priority_test\
 
 fs.img: mkfs README $(UPROGS)
 	./mkfs fs.img README $(UPROGS)
