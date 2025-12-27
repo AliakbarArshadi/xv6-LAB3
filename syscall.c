@@ -103,7 +103,16 @@ extern int sys_unlink(void);
 extern int sys_wait(void);
 extern int sys_write(void);
 extern int sys_uptime(void);
+extern int sys_test_lock_acquire(void);
+extern int sys_test_lock_release(void);
 
+extern int sys_rw_rel_read(void);
+extern int sys_rw_acq_write(void);
+extern int sys_rw_acq_read(void);
+extern int sys_rw_rel_write(void);
+extern int sys_getlockstat(void);
+extern int sys_plock_release(void);
+extern int sys_plock_acquire(void);
 static int (*syscalls[])(void) = {
 [SYS_fork]    sys_fork,
 [SYS_exit]    sys_exit,
@@ -126,6 +135,15 @@ static int (*syscalls[])(void) = {
 [SYS_link]    sys_link,
 [SYS_mkdir]   sys_mkdir,
 [SYS_close]   sys_close,
+[SYS_test_lock_acquire] sys_test_lock_acquire,
+[SYS_test_lock_release] sys_test_lock_release,
+[SYS_rw_acq_read] sys_rw_acq_read,
+[SYS_rw_rel_read]sys_rw_rel_read,
+[SYS_rw_acq_write]sys_rw_acq_write,
+[SYS_rw_rel_write]sys_rw_rel_write,
+[SYS_getlockstat] sys_getlockstat,
+[SYS_plock_acquire] sys_plock_acquire,
+[SYS_plock_release] sys_plock_release
 };
 
 void

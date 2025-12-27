@@ -20,3 +20,12 @@
 #define SYS_link   19
 #define SYS_mkdir  20
 #define SYS_close  21
+#define SYS_test_lock_acquire 22
+#define SYS_test_lock_release 23
+#define SYS_rw_acq_read 24
+#define SYS_rw_rel_read 25
+#define SYS_rw_acq_write 26 
+#define SYS_rw_rel_write 27
+#define SYS_getlockstat 28
+#define SYS_plock_release 29
+#define SYS_plock_acquire 30

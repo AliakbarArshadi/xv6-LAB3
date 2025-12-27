@@ -23,6 +23,17 @@ int getpid(void);
 char* sbrk(int);
 int sleep(int);
 int uptime(void);
+// user.h
+int test_lock_acquire(void);
+int test_lock_release(void);
+int rw_rel_read(void);
+int rw_acq_write(void);
+int rw_acq_read(void);
+int rw_rel_write(void);
+struct lock_stat; // Forward declaration if needed, or just use uint64*
+int getlockstat(uint64* score);
+int plock_acquire(int priority);
+int plock_release();
 
 // ulib.c
 int stat(const char*, struct stat*);

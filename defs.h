@@ -186,5 +186,24 @@ void            switchkvm(void);
 int             copyout(pde_t*, uint, void*, uint);
 void            clearpteu(pde_t *pgdir, char *uva);
 
+// ... existing declarations ...
+
+// rwlock.c
+struct rwlock; // Forward declaration (optional but good practice)
+void            rwlock_init(struct rwlock*, char*);
+void            rwlock_acquire_read(struct rwlock*);
+void            rwlock_release_read(struct rwlock*);
+void            rwlock_acquire_write(struct rwlock*);
+void            rwlock_release_write(struct rwlock*);
+
+// sysproc.c used for test
+void            testrwinit(void);
+
+// #endif // (End of file)
+struct plock; // Forward declaration
+void            plock_init(struct plock*, char*);
+void            init_global_plock(void);
+void            plock_acquire(struct plock*, int);
+void            plock_release(struct plock*);
 // number of elements in fixed-size array
 #define NELEM(x) (sizeof(x)/sizeof((x)[0]))
