@@ -27,6 +27,8 @@ OBJS = \
 	uart.o\
 	vectors.o\
 	vm.o\
+	plock.o\
+	rwlock.o
 
 # Cross-compiling (e.g., on Mac OS X)
 # TOOLPREFIX = i386-jos-elf
@@ -183,6 +185,10 @@ UPROGS=\
 	_usertests\
 	_wc\
 	_zombie\
+	_lock_test\
+	_rw_test\
+	_profile_test\
+	_priority_test\
 
 fs.img: mkfs README $(UPROGS)
 	./mkfs fs.img README $(UPROGS)
