@@ -8,28 +8,11 @@
 #include "proc.h"
 #include "spinlock.h"
 #include "sleeplock.h"
-#include "plock.h"
-extern struct plock global_plock;
+// #include "plock.h"
+// extern struct plock global_plock;
 struct sleeplock testlock;
 
-int
-sys_plock_acquire(void)
-{
-  int priority;
-  // Fetch argument (priority) from user stack
-  if(argint(0, &priority) < 0)
-    return -1;
-    
-  plock_acquire(&global_plock, priority);
-  return 0;
-}
 
-int
-sys_plock_release(void)
-{
-  plock_release(&global_plock);
-  return 0;
-}
 void
 testlockinit(void)
 {
