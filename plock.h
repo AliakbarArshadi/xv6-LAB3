@@ -1,3 +1,6 @@
+#ifndef PLOCK_H
+#define PLOCK_H
+
 struct plnode {
   struct proc *proc;   // The process waiting
   int priority;        // Its priority (higher = better)
@@ -10,3 +13,5 @@ struct plock {
   struct plnode *head; // Head of the waiting queue
   char *name;
 };
+
+#endif

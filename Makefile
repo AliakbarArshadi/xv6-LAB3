@@ -27,7 +27,6 @@ OBJS = \
 	uart.o\
 	vectors.o\
 	vm.o\
-	vm.o\
 	plock.o\
 	rwlock.o
 

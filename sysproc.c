@@ -8,20 +8,19 @@
 #include "proc.h"
 #include "spinlock.h"
 #include "sleeplock.h"
+#include "rwlock.h"
 #include "plock.h"
-extern struct plock global_plock;
-#include "plock.h"
+
 extern struct plock global_plock;
 struct sleeplock testlock;
+struct rwlock testrw; 
 
 int
 sys_plock_acquire(void)
 {
   int priority;
-  // Fetch argument (priority) from user stack
   if(argint(0, &priority) < 0)
     return -1;
-    
   plock_acquire(&global_plock, priority);
   return 0;
 }
@@ -42,48 +41,36 @@ testlockinit(void)
 int
 sys_getlockstat(void)
 {
-  uint64 *user_score; // Pointer from user space
-  
-  // Retrieve the argument (pointer)
+  uint64 *user_score;
   if(argptr(0, (void*)&user_score, sizeof(uint64)*NCPU) < 0)
     return -1;
 
   struct spinlock *target_lk = &testlock.lk; 
-  
   uint64 kernel_score[NCPU]; 
 
   for(int i = 0; i < NCPU; i++) {
-   
     uint64 spins = target_lk->total_spins[i];
-uint64 acqs = target_lk->acq_count[i];
-
-if (spins == 0) {
-    kernel_score[i] = 0;
-} else {
-   
-    kernel_score[i] = (uint)spins /(uint)acqs;
-}
+    uint64 acqs = target_lk->acq_count[i];
+    if (spins == 0) {
+        kernel_score[i] = 0;
+    } else {
+        kernel_score[i] = (uint)spins /(uint)acqs;
+    }
   }
-
-  
   memmove(user_score, kernel_score, sizeof(kernel_score));
-
   return 0;
 }
+
 int
 sys_test_lock_acquire(void)
 {
   acquiresleep(&testlock); 
   return 0;
 }
-struct rwlock testrw; 
 
-// Initialize this in your main.c or sys_init
 void testrwinit(void) {
   rwlock_init(&testrw, "test_rw_lock");
 }
-
-// --- System Calls ---
 
 int sys_rw_acq_read(void) {
   rwlock_acquire_read(&testrw);
@@ -104,12 +91,14 @@ int sys_rw_rel_write(void) {
   rwlock_release_write(&testrw);
   return 0;
 }
+
 int
 sys_test_lock_release(void)
 {
   releasesleep(&testlock); 
   return 0;
 }
+
 int
 sys_fork(void)
 {
@@ -180,8 +169,6 @@ sys_sleep(void)
   return 0;
 }
 
-// return how many clock tick interrupts have occurred
-// since start.
 int
 sys_uptime(void)
 {
